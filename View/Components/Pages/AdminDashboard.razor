@@ -2,87 +2,25 @@
 @inject UserSession Session
 @inject NavigationManager Navigation
 
+<PageTitle>לוח בקרה למנהל - MuSeek</PageTitle>
+
 @if (isAuthorized)
 {
-    <!DOCTYPE html>
-    <html lang="he" dir="rtl" class="dark">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>לוח בקרה למנהל (AdminDashboard) - MuSeek</title>
-        <script src="https://cdn.tailwindcss.com"></script>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-        <script>
-                tailwind.config = {
-                    darkMode: 'class',
-                    theme: {
-                        extend: {
-                            fontFamily: {
-                                sans: ['Inter', 'sans-serif'],
-                                display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
-                            },
-                            colors: {
-                                darkBg: '#0d0e12',
-                                cardBg: 'rgba(22, 24, 31, 0.90)',
-                                cyanGlow: '#00d2ff',
-                                purpleGlow: '#62259b',
-                                accentViolet: '#8b5cf6'
-                            }
-                        }
-                    }
-                }
-        </script>
-        <style>
-                body {
-                    background-color: #0d0e12;
-                    color: #e2e8f0;
-                    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-                }
-
-                .glass-card {
-                    background: rgba(22, 24, 31, 0.90);
-                    backdrop-filter: blur(16px);
-                    -webkit-backdrop-filter: blur(16px);
-                    border: 1px solid rgba(255, 255, 255, 0.08);
-                }
-
-                    .glass-card:hover {
-                        border-color: rgba(0, 210, 255, 0.25);
-                    }
-
-                .glow-cyan {
-                    box-shadow: 0 0 25px -5px rgba(0, 210, 255, 0.25);
-                }
-
-                .glow-purple {
-                    box-shadow: 0 0 25px -5px rgba(98, 37, 155, 0.35);
-                }
-        </style>
-    </head>
-    <body class="min-h-screen bg-[#0d0e12] text-slate-100 antialiased p-4 md:p-8 relative overflow-x-hidden">
+    <div class="min-h-screen bg-[#0d0e12] text-slate-100 antialiased p-4 md:p-8 relative overflow-x-hidden" dir="rtl">
         <!-- Dynamic Ambient Glow Backdrops -->
         <div class="fixed top-[-10%] right-[-5%] w-[450px] h-[450px] bg-[#62259b]/20 rounded-full blur-[120px] pointer-events-none -z-10"></div>
         <div class="fixed bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-[#00d2ff]/15 rounded-full blur-[140px] pointer-events-none -z-10"></div>
         <div class="fixed top-[40%] left-[20%] w-[350px] h-[350px] bg-[#8b5cf6]/10 rounded-full blur-[100px] pointer-events-none -z-10"></div>
 
-        <!-- Main Container (Standalone Inner View - No Header/Navbar) -->
+        <!-- Main Container -->
         <main class="max-w-7xl mx-auto space-y-8">
 
-            <!-- Page Header Title & Subtitle -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-white/5">
-                <div>
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold mb-2">
-                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                        מרכז שליטה ובקרה • MuSeek System Core
-                    </div>
-                    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight font-display text-white">לוח בקרה למנהל</h1>
-                    <p class="text-slate-400 text-sm mt-1">ניהול הרשאות משתמשים, ניטור פעילות קהילה ופיקוח על תדרי המערכת</p>
-                </div>
-
-                <div class="flex items-center gap-3">
-                    <button class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-medium text-slate-300 transition-all flex items-center gap-2">
+            <!-- כותרת הדף באמצעות רכיב Shared/PageHeader -->
+            <PageHeader Title="לוח בקרה למנהל"
+                        Subtitle="ניהול הרשאות משתמשים, ניטור פעילות קהילה ופיקוח על תדרי המערכת"
+                        BadgeText="מרכז שליטה ובקרה • MuSeek System Core">
+                <ActionContent>
+                    <button class="btn-glass text-sm flex items-center gap-2">
                         <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                         ייצוא דוח מערכת
                     </button>
@@ -90,64 +28,46 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
                         הוספת מנהל חדש
                     </button>
-                </div>
-            </div>
+                </ActionContent>
+            </PageHeader>
 
-            <!-- Stats Cards: 3 Compact Glowing Cards -->
+            <!-- כרטיסי סטטיסטיקה באמצעות רכיב Shared/StatCard -->
             <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <!-- Card 1: סך משתמשים -->
-                <div class="glass-card rounded-2xl p-6 relative overflow-hidden group transition-all duration-300 hover:-translate-y-1 glow-cyan">
-                    <div class="absolute top-0 right-0 h-1 w-full bg-gradient-to-l from-[#00d2ff] to-transparent"></div>
-                    <div class="flex items-start justify-between">
-                        <div>
-                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">משתמשים רשומים</span>
-                            <div class="text-3xl md:text-4xl font-extrabold text-white mt-2 font-display">1,240</div>
-                            <div class="flex items-center gap-1.5 mt-2.5 text-xs text-emerald-400 font-medium">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
-                                <span>+12.4% השבוע</span>
-                            </div>
-                        </div>
-                        <div class="w-12 h-12 rounded-xl bg-[#00d2ff]/10 border border-[#00d2ff]/30 flex items-center justify-center text-[#00d2ff] group-hover:scale-110 transition-transform">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-                        </div>
-                    </div>
-                </div>
+                <StatCard Title="משתמשים רשומים"
+                          Value="1,240"
+                          Subtext="+12.4% השבוע"
+                          GlowClass="glow-cyan"
+                          HeaderGradient="from-[#00d2ff] to-transparent"
+                          SubtextClass="text-emerald-400"
+                          IconBgClass="bg-[#00d2ff]/10 border border-[#00d2ff]/30 text-[#00d2ff]">
+                    <IconContent>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                    </IconContent>
+                </StatCard>
 
-                <!-- Card 2: מארחים פעילים -->
-                <div class="glass-card rounded-2xl p-6 relative overflow-hidden group transition-all duration-300 hover:-translate-y-1 glow-purple">
-                    <div class="absolute top-0 right-0 h-1 w-full bg-gradient-to-l from-[#8b5cf6] to-[#62259b]"></div>
-                    <div class="flex items-start justify-between">
-                        <div>
-                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">מארחים פעילים (Creators)</span>
-                            <div class="text-3xl md:text-4xl font-extrabold text-white mt-2 font-display">85</div>
-                            <div class="flex items-center gap-1.5 mt-2.5 text-xs text-purple-300 font-medium">
-                                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
-                                <span>18 בלייב סטרים עכשיו</span>
-                            </div>
-                        </div>
-                        <div class="w-12 h-12 rounded-xl bg-[#62259b]/25 border border-purple-500/30 flex items-center justify-center text-purple-300 group-hover:scale-110 transition-transform">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" /></svg>
-                        </div>
-                    </div>
-                </div>
+                <StatCard Title="מארחים פעילים (Creators)"
+                          Value="85"
+                          Subtext="18 בלייב סטרים עכשיו"
+                          GlowClass="glow-purple"
+                          HeaderGradient="from-[#8b5cf6] to-[#62259b]"
+                          SubtextClass="text-purple-300"
+                          IconBgClass="bg-[#62259b]/25 border border-purple-500/30 text-purple-300">
+                    <IconContent>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" /></svg>
+                    </IconContent>
+                </StatCard>
 
-                <!-- Card 3: שירים במערכת -->
-                <div class="glass-card rounded-2xl p-6 relative overflow-hidden group transition-all duration-300 hover:-translate-y-1 glow-cyan">
-                    <div class="absolute top-0 right-0 h-1 w-full bg-gradient-to-l from-emerald-400 to-[#00d2ff]"></div>
-                    <div class="flex items-start justify-between">
-                        <div>
-                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">שירים ותדרי אודיו</span>
-                            <div class="text-3xl md:text-4xl font-extrabold text-white mt-2 font-display">3,420</div>
-                            <div class="flex items-center gap-1.5 mt-2.5 text-xs text-cyan-300 font-medium">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>
-                                <span>+340 יצירות החודש</span>
-                            </div>
-                        </div>
-                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>
-                        </div>
-                    </div>
-                </div>
+                <StatCard Title="שירים ותדרי אודיו"
+                          Value="3,420"
+                          Subtext="+340 יצירות החודש"
+                          GlowClass="glow-cyan"
+                          HeaderGradient="from-emerald-400 to-[#00d2ff]"
+                          SubtextClass="text-cyan-300"
+                          IconBgClass="bg-cyan-500/10 border border-cyan-400/30 text-cyan-400">
+                    <IconContent>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" /></svg>
+                    </IconContent>
+                </StatCard>
             </section>
 
             <!-- Central User Management Table -->
@@ -164,7 +84,7 @@
 
                     <div class="flex items-center gap-3">
                         <div class="relative">
-                            <input type="text" placeholder="חיפוש לפי שם, מזהה או אימייל..." class="w-64 md:w-80 px-4 py-2 pr-9 rounded-xl bg-black/40 border border-white/10 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#00d2ff] transition-colors">
+                            <input type="text" placeholder="חיפוש לפי שם, מזהה או אימייל..." class="glass-input w-64 md:w-80 pr-9 text-xs" />
                             <svg class="w-4 h-4 text-slate-500 absolute right-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
                         </div>
                         <button class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300" title="סינון תפקידים">
@@ -205,11 +125,7 @@
                                 </td>
                                 <td class="py-4 px-6 text-slate-300 font-mono text-xs">alex@museek.io</td>
                                 <td class="py-4 px-6 text-center">
-                                    <!-- Badge צבעוני: Admin בציאן -->
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#00d2ff]/15 text-[#00d2ff] border border-[#00d2ff]/40 shadow-sm shadow-cyan-500/20">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-[#00d2ff]"></span>
-                                        Admin
-                                    </span>
+                                    <RoleBadge RoleId="4" />
                                 </td>
                                 <td class="py-4 px-6 text-slate-400 text-xs">12 ינואר 2024</td>
                                 <td class="py-4 px-6 text-left">
@@ -244,11 +160,7 @@
                                 </td>
                                 <td class="py-4 px-6 text-slate-300 font-mono text-xs">maya.rozen@producer.fm</td>
                                 <td class="py-4 px-6 text-center">
-                                    <!-- Badge צבעוני: Host בסגול -->
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#62259b]/30 text-purple-300 border border-purple-500/40 shadow-sm shadow-purple-500/20">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
-                                        Host
-                                    </span>
+                                    <RoleBadge RoleId="3" />
                                 </td>
                                 <td class="py-4 px-6 text-slate-400 text-xs">28 פברואר 2024</td>
                                 <td class="py-4 px-6 text-left">
@@ -283,11 +195,7 @@
                                 </td>
                                 <td class="py-4 px-6 text-slate-300 font-mono text-xs">tomer.audio@gmail.com</td>
                                 <td class="py-4 px-6 text-center">
-                                    <!-- Badge צבעוני: User בכחול -->
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-500/15 text-blue-400 border border-blue-500/30">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
-                                        User
-                                    </span>
+                                    <RoleBadge RoleId="2" />
                                 </td>
                                 <td class="py-4 px-6 text-slate-400 text-xs">04 מרץ 2024</td>
                                 <td class="py-4 px-6 text-left">
@@ -322,11 +230,7 @@
                                 </td>
                                 <td class="py-4 px-6 text-slate-300 font-mono text-xs">danny.c@outlook.com</td>
                                 <td class="py-4 px-6 text-center">
-                                    <!-- Badge צבעוני: User בכחול -->
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-500/15 text-blue-400 border border-blue-500/30">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
-                                        User
-                                    </span>
+                                    <RoleBadge RoleId="2" />
                                 </td>
                                 <td class="py-4 px-6 text-slate-400 text-xs">15 אפריל 2024</td>
                                 <td class="py-4 px-6 text-left">
@@ -362,8 +266,7 @@
             </section>
 
         </main>
-    </body>
-</html>
+    </div>
 }
 
 @code {

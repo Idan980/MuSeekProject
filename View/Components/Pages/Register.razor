@@ -7,26 +7,27 @@
 
 <PageTitle>MuSeek - הרשמה</PageTitle>
 
-<div class="w-full min-h-[calc(100vh-5rem)] flex flex-col items-center justify-center p-4 py-8 overflow-y-auto bg-[#121317] relative" dir="rtl">
+<div class="w-full min-h-[calc(100vh-3.5rem)] flex flex-col items-center justify-center p-4 py-8 overflow-y-auto bg-[#0d0e12] relative" dir="rtl">
 
-    <div class="absolute -top-32 right-1/4 w-96 h-96 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none -z-10"></div>
-    <div class="absolute -bottom-32 left-1/4 w-[32rem] h-[32rem] rounded-full bg-primary-container/15 blur-[100px] pointer-events-none -z-10"></div>
+    <div class="absolute -top-32 right-1/4 w-96 h-96 rounded-full bg-[#62259b]/20 blur-3xl pointer-events-none -z-10"></div>
+    <div class="absolute -bottom-32 left-1/4 w-[32rem] h-[32rem] rounded-full bg-[#00d2ff]/15 blur-[100px] pointer-events-none -z-10"></div>
 
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-7xl h-full opacity-30 pointer-events-none -z-10">
         <svg class="w-full h-full" fill="none" preserveAspectRatio="none" viewBox="0 0 1000 600">
-            <path class="text-secondary/40" d="M-100,300 C150,120 350,480 600,280 C850,80 950,420 1100,260" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5" />
-            <path class="text-primary-container/30" d="M-50,340 C200,160 400,520 650,320 C900,120 1000,460 1150,300" stroke="currentColor" stroke-width="2" />
+            <path class="text-[#ddb8ff]/40" d="M-100,300 C150,120 350,480 600,280 C850,80 950,420 1100,260" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5" />
+            <path class="text-[#00d2ff]/30" d="M-50,340 C200,160 400,520 650,320 C900,120 1000,460 1150,300" stroke="currentColor" stroke-width="2" />
         </svg>
     </div>
 
-    <div class="w-full max-w-5xl bg-[#1a1b20]/90 backdrop-blur-2xl rounded-2xl border border-[#3c494e]/50 shadow-[0_0_60px_rgba(0,0,0,0.8)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 my-auto">
+    <div class="glass-card w-full max-w-5xl rounded-2xl shadow-[0_0_60px_rgba(0,0,0,0.8)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 my-auto">
 
+        <!-- עמודה ימנית: מידע וקהילה -->
         <div class="relative lg:col-span-5 hidden lg:flex flex-col justify-between p-6 bg-[#121317]/95 border-l border-[#3c494e]/40 overflow-hidden">
             <div class="absolute -top-20 -left-20 w-64 h-64 bg-[#62259b]/25 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute bottom-10 right-10 w-56 h-56 bg-[#00d2ff]/15 rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="relative z-10">
-                <a href="#" style="display: inline-flex !important; flex-direction: row !important; align-items: center !important; gap: 10px !important; text-decoration: none;">
+                <a href="#" class="inline-flex flex-row items-center gap-2.5 no-underline">
                     <LogoWithText />
                 </a>
 
@@ -96,6 +97,7 @@
             </div>
         </div>
 
+        <!-- עמודה שמאלית: טופס הרשמה -->
         <div class="lg:col-span-7 p-5 sm:p-6 lg:p-7 flex flex-col justify-center bg-[#1a1b20]">
 
             <div class="flex items-center gap-2 mb-3 lg:hidden">
@@ -111,28 +113,28 @@
             </div>
 
             <div class="grid grid-cols-3 gap-2.5 mb-3.5">
-                <button type="button" class="group flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-[#292a2e]/70 hover:bg-[#292a2e] border border-[#3c494e]/50 hover:border-[#00d2ff]/40 transition-all duration-200">
+                <button type="button" class="btn-glass flex items-center justify-center gap-1.5 py-1.5 px-2.5 text-xs">
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">
                         <path d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.3l3.7 2.9C6.2 7.3 8.8 5 12 5z" fill="#EA4335" />
                         <path d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.8z" fill="#4285F4" />
                         <path d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.8s.2-2.1.4-2.8L1.6 6.3C.6 8.3 0 10.5 0 12.8s.6 4.5 1.6 6.5l3.7-4.5z" fill="#FBBC05" />
                         <path d="M12 23.5c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.2 0-5.8-2.3-6.7-5.3L1.6 16.5C3.5 20.3 7.4 23.5 12 23.5z" fill="#34A853" />
                     </svg>
-                    <span class="text-xs text-white font-medium hidden sm:inline">Google</span>
+                    <span class="hidden sm:inline">Google</span>
                 </button>
 
-                <button type="button" class="group flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-[#292a2e]/70 hover:bg-[#292a2e] border border-[#3c494e]/50 hover:border-[#00d2ff]/40 transition-all duration-200">
+                <button type="button" class="btn-glass flex items-center justify-center gap-1.5 py-1.5 px-2.5 text-xs">
                     <svg class="w-3.5 h-3.5 text-[#1DB954]" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.48.66.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
                     </svg>
-                    <span class="text-xs text-white font-medium hidden sm:inline">Spotify</span>
+                    <span class="hidden sm:inline">Spotify</span>
                 </button>
 
-                <button type="button" class="group flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-[#292a2e]/70 hover:bg-[#292a2e] border border-[#3c494e]/50 hover:border-[#00d2ff]/40 transition-all duration-200">
+                <button type="button" class="btn-glass flex items-center justify-center gap-1.5 py-1.5 px-2.5 text-xs">
                     <svg class="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.87-.9.04-2.02.6-2.67 1.36-.58.67-.99 1.74-.85 2.78 1.02.08 2.01-.52 2.6-1.27z" />
                     </svg>
-                    <span class="text-xs text-white font-medium hidden sm:inline">Apple Music</span>
+                    <span class="hidden sm:inline">Apple Music</span>
                 </button>
             </div>
 
@@ -192,7 +194,7 @@
 
                 <button type="submit"
                         disabled="@(isBusy || isRegistered)"
-                        class="w-full mt-2.5 py-2.5 px-5 rounded-xl bg-[#00d2ff] hover:bg-[#a5e7ff] text-[#003543] font-bold text-sm tracking-wide shadow-[0_0_24px_rgba(0,210,255,0.4)] hover:shadow-[0_0_36px_rgba(0,210,255,0.7)] active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                        class="btn-cyan-glow mt-2.5 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                     <span>@(isBusy ? "בודקים..." : "צור חשבון והתחל לגלות")</span>
                     <span class="material-symbols-outlined text-lg">arrow_back</span>
                 </button>
@@ -209,38 +211,24 @@
 
     </div>
 
-    <div class="flex items-center justify-center gap-4 mt-3 text-on-surface-variant font-label-numeric text-label-numeric">
+    <div class="flex items-center justify-center gap-4 mt-3 text-[#bbc9cf]">
         <div class="flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-[#00d2ff] animate-ping"></span>
-            <span class="text-[11px] text-[#bbc9cf]">סנכרון תדרים אקטיבי</span>
+            <span class="text-[11px]">סנכרון תדרים אקטיבי</span>
         </div>
         <span class="text-[#3c494e]">•</span>
         <div class="flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-[#ddb8ff]"></span>
-            <span class="text-[11px] text-[#bbc9cf]">פרופיל טעם דינמי</span>
+            <span class="text-[11px]">פרופיל טעם דינמי</span>
         </div>
         <span class="text-[#3c494e]">•</span>
         <div class="flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-[#859399]"></span>
-            <span class="text-[11px] text-[#bbc9cf]">אלגוריתם תאימות שמע MuSeek v2</span>
+            <span class="text-[11px]">אלגוריתם תאימות שמע MuSeek v2</span>
         </div>
     </div>
 
 </div>
-
-<script>
-    function toggleRegisterPassword() {
-        const el = document.getElementById('password-input');
-        const icon = document.getElementById('pwd-icon');
-        if (el.type === 'password') {
-            el.type = 'text';
-            icon.innerText = 'visibility_off';
-        } else {
-            el.type = 'password';
-            icon.innerText = 'visibility';
-        }
-    }
-</script>
 
 @code {
     private string username = "";
@@ -258,75 +246,6 @@
     private bool isRegistered = false;
     private int secondsLeft = 5;
 
-    private async Task RegisterAsync()
-    {
-        errorMessage = null;
-
-        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(email) ||
-            string.IsNullOrWhiteSpace(password) || string.IsNullOrWhiteSpace(confirmPassword))
-        {
-            errorMessage = "יש למלא את כל השדות.";
-            return;
-        }
-
-        if (!MailAddress.TryCreate(email.Trim(), out _))
-        {
-            errorMessage = "כתובת האימייל לא תקינה.";
-            return;
-        }
-
-        if (password != confirmPassword)
-        {
-            errorMessage = "הסיסמה ואימות הסיסמה לא זהים.";
-            return;
-        }
-
-        isBusy = true;
-
-        try
-        {
-            bool usernameExists = await Http.GetFromJsonAsync<bool>($"api/users/exists/{Uri.EscapeDataString(username.Trim())}");
-            if (usernameExists)
-            {
-                errorMessage = "שם המשתמש כבר תפוס. בחרו שם אחר.";
-                return;
-            }
-
-            bool emailExists = await Http.GetFromJsonAsync<bool>($"api/users/email-exists/{Uri.EscapeDataString(email.Trim())}");
-            if (emailExists)
-            {
-                errorMessage = "האימייל הזה כבר רשום במערכת.";
-                return;
-            }
-
-            User newUser = new User(username.Trim(), email.Trim(), password);
-            HttpResponseMessage response = await Http.PostAsJsonAsync("api/users", newUser);
-
-            if (!response.IsSuccessStatusCode)
-            {
-                errorMessage = "ההרשמה נכשלה. נסו שוב.";
-                return;
-            }
-
-            isRegistered = true;
-            while (secondsLeft > 0)
-            {
-                StateHasChanged();
-                await Task.Delay(1000);
-                secondsLeft--;
-            }
-            Navigation.NavigateTo("login");
-        }
-        catch (HttpRequestException)
-        {
-            errorMessage = "השרת לא זמין כרגע. נסו שוב בעוד רגע.";
-        }
-        finally
-        {
-            isBusy = false;
-        }
-    }
-
     private async Task HandleRegister()
     {
         usernameError = "";
@@ -334,6 +253,7 @@
         confirmPasswordError = "";
         errorMessage = null;
 
+        // 1. בדיקת מילוי שדות
         if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(email) ||
             string.IsNullOrWhiteSpace(password) || string.IsNullOrWhiteSpace(confirmPassword))
         {
@@ -341,12 +261,14 @@
             return;
         }
 
+        // 2. אימות פורמט אימייל
         if (!MailAddress.TryCreate(email.Trim(), out _))
         {
             errorMessage = "כתובת האימייל לא תקינה.";
             return;
         }
 
+        // 3. בדיקת התאמת סיסמאות
         if (password != confirmPassword)
         {
             errorMessage = "הסיסמה ואימות הסיסמה לא זהים.";
@@ -357,6 +279,7 @@
 
         try
         {
+            // 4. בדיקת זמינות שם משתמש ואימייל מול השרת
             bool usernameExists = await Http.GetFromJsonAsync<bool>($"api/users/exists/{Uri.EscapeDataString(username.Trim())}");
             if (usernameExists)
             {
@@ -371,6 +294,7 @@
                 return;
             }
 
+            // 5. יצירת המשתמש ושליחה ל-API
             User newUser = new User(username.Trim(), email.Trim(), password);
             HttpResponseMessage response = await Http.PostAsJsonAsync("api/users", newUser);
 
@@ -380,6 +304,7 @@
                 return;
             }
 
+            // 6. הצגת הודעת הצלחה וספירה לאחור למעבר להתחברות
             isRegistered = true;
             while (secondsLeft > 0)
             {

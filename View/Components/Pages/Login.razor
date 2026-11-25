@@ -6,9 +6,10 @@
 @inject NavigationManager Navigation
 
 <PageTitle>MuSeek - התחברות</PageTitle>
+
 <div class="w-full min-h-[calc(100vh-5rem)] flex flex-col items-center justify-center p-4 py-8 overflow-y-auto bg-[#0d0e12] relative" dir="rtl">
 
-    <!-- Background Glow & Cosmic Waves -->
+    <!-- רקע וגלי תדר -->
     <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
         <div class="absolute -top-40 right-1/4 w-[550px] h-[550px] rounded-full bg-[#62259b]/20 blur-[150px]"></div>
         <div class="absolute -bottom-40 left-10 w-[550px] h-[550px] rounded-full bg-[#00d2ff]/15 blur-[160px]"></div>
@@ -33,25 +34,25 @@
         </div>
     </div>
 
-    <!-- Main Login Card Wrapper -->
+    <!-- מעטפת כרטיס התחברות -->
     <div class="relative z-10 w-full max-w-md mx-auto my-auto">
 
-        <!-- Login Card -->
-        <div class="bg-[#16181f]/90 backdrop-blur-2xl rounded-2xl p-5 md:p-6 shadow-[0_10px_40px_rgba(0,0,0,0.6)] border border-[#3c494e]/50 relative overflow-hidden">
+        <!-- כרטיס ראשי עם מחלקת glass-card מ-site.css -->
+        <div class="glass-card rounded-2xl p-5 md:p-6 shadow-[0_10px_40px_rgba(0,0,0,0.6)] relative overflow-hidden">
 
-            <!-- Top Accent Line -->
+            <!-- פס הדגשה עליון -->
             <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#00d2ff] to-[#ddb8ff]"></div>
 
-            <!-- Header / Brand Logo -->
+            <!-- כותרת ולוגו -->
             <div class="flex flex-col items-center text-center mb-6">
-                <a href="#" style="display: inline-flex !important; flex-direction: row !important; align-items: center !important; gap: 10px !important; text-decoration: none;">
+                <a href="#" class="inline-flex flex-row items-center gap-2.5 no-underline">
                     <LogoWithText />
                 </a>
                 <h1 class="text-xl font-bold text-white tracking-tight mb-1">ברוך שובך ל-MuSeek</h1>
                 <p class="text-xs text-[#bbc9cf]">המוזיקה החדשה שלך ממתינה לך</p>
             </div>
 
-            <!-- הצגת הודעת שגיאה במידה וההתחברות נכשלה -->
+            <!-- הודעת שגיאה -->
             @if (!string.IsNullOrEmpty(errorMessage))
             {
                 <div class="p-3 mb-3 rounded-xl bg-red-500/20 border border-red-500/50 text-red-200 text-xs text-right">
@@ -59,16 +60,13 @@
                 </div>
             }
 
-            <!-- Login Form -->
+            <!-- טופס התחברות -->
             <form id="loginForm" class="flex flex-col gap-3.5" @onsubmit="LoginAsync" @onsubmit:preventDefault>
 
-                <!-- Username Input -->
                 <Field Label="שם משתמש" Icon="person" Placeholder="הזן שם משתמש" @bind-Value="loginUsername" />
-
-                <!-- Password Input -->
                 <Field Label="סיסמה" Icon="lock" Type="password" Placeholder="••••••••" @bind-Value="loginPassword" />
 
-                <!-- Remember Me Checkbox -->
+                <!-- זכור אותי -->
                 <div class="flex items-center justify-start gap-2 pt-0.5">
                     <label class="relative flex items-center cursor-pointer select-none">
                         <input id="rememberMe" type="checkbox" checked class="peer sr-only" />
@@ -79,32 +77,30 @@
                     </label>
                 </div>
 
-                <!-- Submit Button -->
-                <button id="loginSubmitBtn" type="submit" disabled="@isBusy" class="w-full py-2.5 px-5 mt-1 rounded-xl bg-[#00d2ff] hover:bg-[#a5e7ff] text-[#003543] font-bold text-sm transition-all duration-300 shadow-[0_0_20px_rgba(0,210,255,0.4)] hover:shadow-[0_0_30px_rgba(0,210,255,0.7)] flex items-center justify-center gap-2 group cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
-                    <span class="font-bold">@(isBusy ? "מתחבר..." : "התחבר לחשבון")</span>
+                <!-- כפתור שליחה עם מחלקת btn-cyan-glow מ-site.css -->
+                <button id="loginSubmitBtn" type="submit" disabled="@isBusy" class="btn-cyan-glow mt-1 flex items-center justify-center gap-2 group cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span>@(isBusy ? "מתחבר..." : "התחבר לחשבון")</span>
                     <span class="material-symbols-outlined text-[18px] transition-transform group-hover:-translate-x-1">arrow_back</span>
                 </button>
             </form>
 
-            <!-- Divider -->
+            <!-- קו מפריד -->
             <div class="flex items-center gap-3 my-3">
                 <div class="flex-1 h-px bg-[#3c494e]/40"></div>
                 <span class="text-xs text-[#859399]">או באמצעות</span>
                 <div class="flex-1 h-px bg-[#3c494e]/40"></div>
             </div>
 
-            <!-- OAuth Social Login Buttons -->
+            <!-- כפתורי התחברות חיצוניים -->
             <div class="grid grid-cols-2 gap-2.5 mb-3">
-                <!-- Spotify Button -->
-                <button type="button" class="flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-[#1f1f24] hover:bg-[#292a2e] border border-[#3c494e]/50 text-white text-xs font-semibold transition-colors focus:outline-none">
+                <button type="button" class="btn-glass flex items-center justify-center gap-2 py-2 px-3 text-xs">
                     <svg class="w-4 h-4 fill-[#1DB954]" viewBox="0 0 24 24">
                         <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.521 17.34c-.21.343-.658.45-1.001.24-2.833-1.731-6.399-2.122-10.601-1.159-.391.089-.781-.157-.87-.548-.089-.391.157-.781.548-.87 4.6-.105 8.552.329 11.685 2.247.343.21.451.658.239 1.001zm1.472-3.272c-.264.43-.83.568-1.26.304-3.242-1.993-8.185-2.568-12.018-1.405-.487.148-1.003-.133-1.151-.62-.148-.487.133-1.003.62-1.151 4.38-1.33 9.824-.69 13.505 1.572.43.264.568.83.304 1.26zm.136-3.419c-3.888-2.308-10.298-2.52-14.011-1.393-.596.181-1.228-.162-1.41-.758-.182-.596.162-1.228.758-1.41 4.269-1.296 11.35-1.05 15.82 1.606.536.318.712 1.013.394 1.549-.318.536-1.013.712-1.551.394z" />
                     </svg>
                     <span>Spotify</span>
                 </button>
 
-                <!-- Google Button -->
-                <button type="button" class="flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-[#1f1f24] hover:bg-[#292a2e] border border-[#3c494e]/50 text-white text-xs font-semibold transition-colors focus:outline-none">
+                <button type="button" class="btn-glass flex items-center justify-center gap-2 py-2 px-3 text-xs">
                     <svg class="w-4 h-4" viewBox="0 0 24 24">
                         <path d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.3 9 5 12 5z" fill="#EA4335" />
                         <path d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.8z" fill="#4285F4" />
@@ -115,15 +111,15 @@
                 </button>
             </div>
 
-            <!-- Register Link -->
+            <!-- קישור להרשמה -->
             <div class="flex items-center justify-center gap-1.5 pt-0.5 text-center text-xs">
                 <span class="text-[#bbc9cf]">אין לך משתמש?</span>
                 <a href="/register" class="font-bold text-[#00d2ff] hover:text-[#a5e7ff] underline underline-offset-4 decoration-[#00d2ff]/40 hover:decoration-[#00d2ff] transition-all">הירשם עכשיו</a>
             </div>
         </div>
 
-        <!-- Live Listener Pulse Widget -->
-        <div class="mt-3 p-2.5 rounded-xl bg-[#16181f]/80 border border-[#3c494e]/40 backdrop-blur-md flex items-center justify-between shadow-lg">
+        <!-- ווידג'ט פעילות חיה -->
+        <div class="glass-card mt-3 p-2.5 rounded-xl flex items-center justify-between shadow-lg">
             <div class="flex items-center gap-3">
                 <div class="w-8 h-8 rounded-xl bg-[#62259b]/30 border border-[#ddb8ff]/30 flex items-center justify-center text-[#ddb8ff]">
                     <span class="material-symbols-outlined text-[18px]">graphic_eq</span>
@@ -133,7 +129,6 @@
                     <p class="text-[11px] text-[#bbc9cf]">+14.2 אלף מאזינים מחוברים כעת</p>
                 </div>
             </div>
-            <!-- Equalizer Animated Bars -->
             <div class="flex items-end gap-1 h-5">
                 <span class="w-1 bg-[#00d2ff] h-2 rounded-full animate-pulse"></span>
                 <span class="w-1 bg-[#00d2ff] h-4 rounded-full animate-pulse" style="animation-delay: 150ms;"></span>
@@ -145,21 +140,6 @@
 
     </div>
 </div>
-
-<!-- Toggle Password Script -->
-<script>
-    function togglePasswordVisibility() {
-        const input = document.getElementById('passwordInput');
-        const icon = document.getElementById('pwdVisibilityIcon');
-        if (input.type === 'password') {
-            input.type = 'text';
-            icon.textContent = 'visibility_off';
-        } else {
-            input.type = 'password';
-            icon.textContent = 'visibility';
-        }
-    }
-</script>
 
 @code {
     private string loginUsername = "";
@@ -218,21 +198,18 @@
             Session.Login(user);
 
             // 8. מעבר לדף המותאם לכל תפקיד באתר
-
             if (Session.RoleId == 2)
             {
                 Navigation.NavigateTo("/user-dashboard");
             }
-            if (Session.RoleId == 3)
+            else if (Session.RoleId == 3)
             {
                 Navigation.NavigateTo("/host-dashboard");
             }
-            if (Session.RoleId == 4)
+            else if (Session.RoleId == 4)
             {
                 Navigation.NavigateTo("/admin-dashboard");
-
             }
-
         }
         catch (HttpRequestException)
         {

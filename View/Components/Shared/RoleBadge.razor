@@ -1,0 +1,36 @@
+﻿<!-- Shared/RoleBadge.razor -->
+<!-- תגית דינמית להצגת תפקיד המשתמש לפי RoleId -->
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border @GetBadgeStyle()">
+    <!-- נקודת סטטוס צבעונית -->
+    <span class="w-1.5 h-1.5 rounded-full @GetDotStyle()"></span>
+    @GetRoleName()
+</span>
+
+@code {
+    // קבלת מזהה התפקיד מדף האב (למשל מתוך טבלת המשתמשים ב-AdminDashboard)
+    [Parameter] public int RoleId { get; set; }
+
+    // התאמת שם התפקיד לתצוגה בעברית
+    private string GetRoleName() => RoleId switch
+    {
+        4 => "מנהל מערכת (Admin)",
+        3 => "מארח / יוצר (Host)",
+        _ => "משתמש רשום (User)"
+    };
+
+    // התאמת צבע הרקע, הטקסט והמסגרת של התגית לפי התפקיד
+    private string GetBadgeStyle() => RoleId switch
+    {
+        4 => "bg-rose-500/15 text-rose-300 border-rose-500/30",
+        3 => "bg-purple-500/15 text-purple-300 border-purple-500/30",
+        _ => "bg-cyan-500/15 text-cyan-300 border-cyan-500/30"
+    };
+
+    // התאמת צבע הנקודה הפנימית
+    private string GetDotStyle() => RoleId switch
+    {
+        4 => "bg-rose-400",
+        3 => "bg-purple-400",
+        _ => "bg-cyan-400"
+    };
+}

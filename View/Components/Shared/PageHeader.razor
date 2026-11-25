@@ -1,0 +1,32 @@
+﻿<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-white/5 mb-6">
+    <div>
+        @if (!string.IsNullOrEmpty(BadgeText))
+        {
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full @BadgeBgClass text-xs font-semibold mb-2">
+                <span class="w-2 h-2 rounded-full @BadgeDotClass animate-pulse"></span>
+                @BadgeText
+            </div>
+        }
+        <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight font-display text-white">@Title</h1>
+        @if (!string.IsNullOrEmpty(Subtitle))
+        {
+            <p class="text-slate-400 text-sm mt-1">@Subtitle</p>
+        }
+    </div>
+
+    @if (ActionContent != null)
+    {
+        <div class="flex items-center gap-3">
+            @ActionContent
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public string Title { get; set; } = "";
+    [Parameter] public string Subtitle { get; set; } = "";
+    [Parameter] public string BadgeText { get; set; } = "";
+    [Parameter] public string BadgeBgClass { get; set; } = "bg-cyan-500/10 border border-cyan-500/20 text-cyan-400";
+    [Parameter] public string BadgeDotClass { get; set; } = "bg-cyan-400";
+    [Parameter] public RenderFragment? ActionContent { get; set; }
+}

@@ -1,7 +1,96 @@
-﻿namespace View.wwwroot.css
-{
-    public class site
-    {
-    }
+﻿/* =========================================
+   MuSeek - Global Styles (wwwroot/css/site.css)
+   ========================================= */
+
+/* הגדרות בסיס ורקע כללי לאתר */
+
+html, body {
+    margin: 0;
+    padding: 0;
 }
-    
+body {
+    background-color: #0d0e12;
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+.font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+/* כרטיסי זכוכית כהים (Dashboards, טבלאות, כרטיסי תוכן) */
+.glass-card {
+    background: rgba(22, 24, 31, 0.90);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+    .glass-card:hover {
+        border-color: rgba(0, 210, 255, 0.25);
+    }
+
+/* אפקטי הילת תאורה (Glow Effects) */
+.glow-cyan {
+    box-shadow: 0 0 25px -5px rgba(0, 210, 255, 0.25);
+}
+
+.glow-purple {
+    box-shadow: 0 0 25px -5px rgba(98, 37, 155, 0.35);
+}
+
+/* שדות קלט מודרניים לטפסים (Login / Register / Upload) */
+.glass-input {
+    width: 100%;
+    padding: 0.625rem 1rem;
+    border-radius: 0.75rem;
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    font-size: 0.875rem;
+    transition: all 0.2s ease-in-out;
+}
+
+    .glass-input:focus {
+        outline: none;
+        border-color: #00d2ff;
+        box-shadow: 0 0 12px -2px rgba(0, 210, 255, 0.3);
+    }
+
+    .glass-input::placeholder {
+        color: #64748b;
+    }
+
+/* כפתור ראשי זוהר */
+.btn-cyan-glow {
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    background: linear-gradient(to right, #00d2ff, #06b6d4);
+    color: #020617;
+    font-weight: 800;
+    font-size: 0.875rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 210, 255, 0.3);
+    transition: all 0.2s ease-in-out;
+}
+
+    .btn-cyan-glow:hover {
+        opacity: 0.95;
+        transform: translateY(-1px);
+    }
+
+/* כפתור משני שקוף */
+.btn-glass {
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+
+    .btn-glass:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+    }
