@@ -152,10 +152,10 @@ namespace DAL
         }
 
         /// <summary>
-        /// הכנסת 10 משתמשים ראשוניים לצורכי בדיקות (מנהל, 2 הוסטים, 7 משתמשים)
+        /// הכנסת 5 משתמשים ראשוניים לצורכי בדיקות (מנהל, 2 הוסטים, 2 משתמשים)
         /// </summary>
         /// <summary>
-        /// הכנסת 10 משתמשים ראשוניים לצורכי בדיקות עם סיסמאות מגובבות
+        /// הכנסת 5 משתמשים ראשוניים לצורכי בדיקות עם סיסמאות מגובבות
         /// </summary>
         private static async Task SeedUsersAsync(string dbConnectionString)
         {
@@ -168,26 +168,33 @@ namespace DAL
 
             if (count == 0)
             {
-                // יצירת גיבוב יחיד עבור סיסמת ברירת המחדל '123456'
-                string defaultHash = BCrypt.Net.BCrypt.HashPassword("123456");
+                // רשימת המשתמשים ההתחלתיים (שם משתמש, אימייל, מזהה תפקיד)
+                var initialUsers = new[]
+                {
+            ("admin", "admin@museek.com", 4),
+            ("host", "host@museek.com", 3),
+            ("host_shira", "shira@museek.com", 3),
+            ("david", "david@museek.com", 2),
+            ("shaked", "shaked@museek.com", 2),
+    };
 
                 string insertSql = @"
-            INSERT INTO Users (Username, Email, PasswordHash, RoleId, IsActive) VALUES 
-            ('admin', 'admin@museek.com', @Hash, 4, TRUE),
-            ('host_dan', 'dan@museek.com', @Hash, 3, TRUE),
-            ('host_shira', 'shira@museek.com', @Hash, 3, TRUE),
-            ('david', 'david@museek.com', @Hash, 2, TRUE),
-            ('noa', 'noa@museek.com', @Hash, 2, TRUE),
-            ('yossi', 'yossi@museek.com', @Hash, 2, TRUE),
-            ('maya', 'maya@museek.com', @Hash, 2, TRUE),
-            ('ron', 'ron@museek.com', @Hash, 2, TRUE),
-            ('tal', 'tal@museek.com', @Hash, 2, TRUE),
-            ('dana', 'dana@museek.com', @Hash, 2, TRUE);
-        ";
+            INSERT INTO Users (Username, Email, PasswordHash, RoleId, IsActive) 
+            VALUES (@Username, @Email, @Hash, @RoleId, TRUE);";
 
-                using var insertCmd = new MySqlCommand(insertSql, connection);
-                insertCmd.Parameters.AddWithValue("@Hash", defaultHash);
-                await insertCmd.ExecuteNonQueryAsync();
+                foreach (var (username, email, roleId) in initialUsers)
+                {
+                    // יצירת גיבוב ו-Salt אקראי חדשים בכל איטרציה של הלולאה
+                    string uniqueHash = BCrypt.Net.BCrypt.HashPassword("123456");
+
+                    using var insertCmd = new MySqlCommand(insertSql, connection);
+                    insertCmd.Parameters.AddWithValue("@Username", username);
+                    insertCmd.Parameters.AddWithValue("@Email", email);
+                    insertCmd.Parameters.AddWithValue("@Hash", uniqueHash);
+                    insertCmd.Parameters.AddWithValue("@RoleId", roleId);
+
+                    await insertCmd.ExecuteNonQueryAsync();
+                }
             }
         }
     }
