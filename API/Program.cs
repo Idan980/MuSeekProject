@@ -36,7 +36,16 @@
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
         // האתחול מסתיים לפני שהשרת מתחיל לקבל בקשות
-        await DAL.DatabaseInitializer.InitializeAsync(serverConnectionString);
+        // עטיפת אתחול מסד הנתונים ב-try-catch למקרה שהחיבור לשרת MySQL נכשל
+        try
+        {
+            await DAL.DatabaseInitializer.InitializeAsync(serverConnectionString);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"[DB] Database connection failed: {ex.Message}");
+            throw;
+        }
 
         // בסביבת הפיתוח בלבד: חשיפת מסמך התיאור של נקודות הקצה
         if (app.Environment.IsDevelopment())

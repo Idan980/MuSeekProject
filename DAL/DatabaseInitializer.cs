@@ -30,6 +30,9 @@ namespace DAL
             // שלב ג': הכנסת נתוני ברירת מחדל לטבלאות
             await SeedRolesAsync(dbConnectionString);
             await SeedUsersAsync(dbConnectionString);
+
+            // הודעת סיום האתחול
+            Console.WriteLine("[DB] Initialization finished, the server is ready for requests");
         }
 
         /// <summary>
@@ -37,12 +40,30 @@ namespace DAL
         /// </summary>
         private static async Task CreateDatabaseAsync(string serverConnectionString)
         {
-            string sql = $"CREATE DATABASE IF NOT EXISTS `{DatabaseName}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;";
-
             using var connection = new MySqlConnection(serverConnectionString);
+            Console.WriteLine("[DB] Connecting to the MySQL server...");
             await connection.OpenAsync();
+            Console.WriteLine("[DB] Connected to the server");
+
+            // בדיקה מוקדמת מול טבלת המערכת האם בסיס הנתונים כבר קיים
+            string existsSql = "SELECT COUNT(*) FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = @Name;";
+            using var existsCmd = new MySqlCommand(existsSql, connection);
+            existsCmd.Parameters.AddWithValue("@Name", DatabaseName);
+            long existing = Convert.ToInt64(await existsCmd.ExecuteScalarAsync());
+
+            // יצירת בסיס הנתונים במידה ואינו קיים
+            string sql = $"CREATE DATABASE IF NOT EXISTS `{DatabaseName}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;";
             using var command = new MySqlCommand(sql, connection);
             await command.ExecuteNonQueryAsync();
+
+            if (existing > 0)
+            {
+                Console.WriteLine($"[DB] Database {DatabaseName} already exists");
+            }
+            else
+            {
+                Console.WriteLine($"[DB] Created new database: {DatabaseName}");
+            }
         }
 
         /// <summary>
@@ -123,6 +144,8 @@ namespace DAL
             await connection.OpenAsync();
             using var command = new MySqlCommand(createTablesSql, connection);
             await command.ExecuteNonQueryAsync();
+
+            Console.WriteLine("[DB] All seven tables are ready");
         }
 
         /// <summary>
@@ -148,12 +171,15 @@ namespace DAL
                 ";
                 using var insertCmd = new MySqlCommand(insertSql, connection);
                 await insertCmd.ExecuteNonQueryAsync();
+
+                Console.WriteLine("[DB] Added the four roles: SuperAdmin, Host, User, Guest");
+            }
+            else
+            {
+                Console.WriteLine("[DB] Roles table already filled");
             }
         }
 
-        /// <summary>
-        /// הכנסת 5 משתמשים ראשוניים לצורכי בדיקות (מנהל, 2 הוסטים, 2 משתמשים)
-        /// </summary>
         /// <summary>
         /// הכנסת 5 משתמשים ראשוניים לצורכי בדיקות עם סיסמאות מגובבות
         /// </summary>
@@ -171,16 +197,16 @@ namespace DAL
                 // רשימת המשתמשים ההתחלתיים (שם משתמש, אימייל, מזהה תפקיד)
                 var initialUsers = new[]
                 {
-            ("admin", "admin@museek.com", 4),
-            ("host", "host@museek.com", 3),
-            ("host_shira", "shira@museek.com", 3),
-            ("david", "david@museek.com", 2),
-            ("shaked", "shaked@museek.com", 2),
-    };
+                    ("admin", "admin@museek.com", 4),
+                    ("host", "host@museek.com", 3),
+                    ("host_shira", "shira@museek.com", 3),
+                    ("david", "david@museek.com", 2),
+                    ("shaked", "shaked@museek.com", 2),
+                };
 
                 string insertSql = @"
-            INSERT INTO Users (Username, Email, PasswordHash, RoleId, IsActive) 
-            VALUES (@Username, @Email, @Hash, @RoleId, TRUE);";
+                    INSERT INTO Users (Username, Email, PasswordHash, RoleId, IsActive) 
+                    VALUES (@Username, @Email, @Hash, @RoleId, TRUE);";
 
                 foreach (var (username, email, roleId) in initialUsers)
                 {
@@ -195,6 +221,12 @@ namespace DAL
 
                     await insertCmd.ExecuteNonQueryAsync();
                 }
+
+                Console.WriteLine("[DB] Seed users added");
+            }
+            else
+            {
+                Console.WriteLine($"[DB] Users table already has {count} users, no seed users added");
             }
         }
     }

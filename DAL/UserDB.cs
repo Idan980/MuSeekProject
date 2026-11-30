@@ -30,10 +30,10 @@ namespace DAL
         public async Task<int> AddUserAsync(User user, string roleName = "User")
         {
             string sql = @"
-                INSERT INTO Users (Username, Email, PasswordHash, RoleId, IsActive)
-                SELECT @Username, @Email, @Password, RoleId, TRUE
-                FROM Roles
-                WHERE RoleName = @RoleName;";
+        INSERT INTO Users (Username, Email, PasswordHash, RoleId, IsActive)
+        SELECT @Username, @Email, @Password, RoleId, TRUE
+        FROM Roles
+        WHERE RoleName = @RoleName;";
 
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
@@ -49,6 +49,10 @@ namespace DAL
                 throw new InvalidOperationException($"Role '{roleName}' not found.");
 
             user.Id = (int)command.LastInsertedId;
+
+            // הדפסת הודעת הצלחה לקונסולה לאחר קבלת המזהה החדש ממסד הנתונים
+            Console.WriteLine($"[Register] New user added: {user.Username} (id {user.Id}, role {roleName})");
+
             return user.Id;
         }
 
@@ -90,13 +94,22 @@ namespace DAL
 
             using var reader = await command.ExecuteReaderAsync();
             if (!await reader.ReadAsync())
+            {
+                // תרחיש 1: שם המשתמש לא קיים או לא פעיל
+                Console.WriteLine($"[Login] Failed, username not found: {username}");
                 return null;
+            }
 
             User user = ReadUser(reader);
             if (BCrypt.Net.BCrypt.Verify(password, user.Password))
             {
+                // תרחיש 2: אימות הצליח
+                Console.WriteLine($"[Login] Success: {user.Username} ({user.RoleName})");
                 return user;
             }
+
+            // תרחיש 3: המשתמש קיים אך הסיסמה שגויה (מדפיסים רק את שם המשתמש!)
+            Console.WriteLine($"[Login] Failed, wrong password: {username}");
             return null;
         }
 
@@ -111,7 +124,17 @@ namespace DAL
             command.Parameters.AddWithValue("@UserId", userId);
 
             using var reader = await command.ExecuteReaderAsync();
-            return await reader.ReadAsync() ? ReadUser(reader) : null;
+            if (await reader.ReadAsync())
+            {
+                User user = ReadUser(reader);
+                // הודעה כאשר המשתמש נמצא ונשלף בהצלחה
+                Console.WriteLine($"[Users] Read user by id {userId}");
+                return user;
+            }
+
+            // הודעה כאשר לא קיים משתמש עם המזהה המבוקש
+            Console.WriteLine($"[Users] No user with id {userId}");
+            return null;
         }
 
         // 6. שליפת כל המשתמשים עם שם התפקיד ב-JOIN (ExecuteReaderAsync)
@@ -128,6 +151,9 @@ namespace DAL
             while (await reader.ReadAsync())
                 users.Add(ReadUser(reader));
 
+            // הדפסת כמות המשתמשים שנשלפו לאחר סיום הקריאה
+            Console.WriteLine($"[Users] Read {users.Count} users");
+
             return users;
         }
 
@@ -135,11 +161,11 @@ namespace DAL
         public async Task<Dictionary<string, int>> CountUsersByRoleAsync()
         {
             string sql = @"
-                SELECT r.RoleName, COUNT(u.UserId) AS UserCount
-                FROM Roles r
-                LEFT JOIN Users u ON u.RoleId = r.RoleId
-                GROUP BY r.RoleId, r.RoleName
-                ORDER BY r.RoleId;";
+        SELECT r.RoleName, COUNT(u.UserId) AS UserCount
+        FROM Roles r
+        LEFT JOIN Users u ON u.RoleId = r.RoleId
+        GROUP BY r.RoleId, r.RoleName
+        ORDER BY r.RoleId;";
 
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
@@ -150,6 +176,9 @@ namespace DAL
             while (await reader.ReadAsync())
                 counts[reader.GetString(reader.GetOrdinal("RoleName"))] = Convert.ToInt32(reader["UserCount"]);
 
+            // הדפסת מספר התפקידים שנספרו בהצלחה
+            Console.WriteLine($"[Users] Counted users across {counts.Count} roles");
+
             return counts;
         }
 
@@ -157,10 +186,10 @@ namespace DAL
         public async Task<bool> UpdateUserRoleAsync(int userId, string roleName)
         {
             string sql = @"
-                UPDATE Users u
-                INNER JOIN Roles r ON r.RoleName = @RoleName
-                SET u.RoleId = r.RoleId
-                WHERE u.UserId = @UserId;";
+        UPDATE Users u
+        INNER JOIN Roles r ON r.RoleName = @RoleName
+        SET u.RoleId = r.RoleId
+        WHERE u.UserId = @UserId;";
 
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
@@ -168,7 +197,18 @@ namespace DAL
             command.Parameters.AddWithValue("@RoleName", roleName);
             command.Parameters.AddWithValue("@UserId", userId);
 
-            return await command.ExecuteNonQueryAsync() > 0;
+            // שמירת התוצאה במשתנה לפני ההדפסה כדי לדעת אם העדכון הצליח בפועל
+            bool updated = await command.ExecuteNonQueryAsync() > 0;
+            if (updated)
+            {
+                Console.WriteLine($"[Users] Role of user {userId} changed to {roleName}");
+            }
+            else
+            {
+                Console.WriteLine($"[Users] Role change failed: user {userId} or role {roleName} not found");
+            }
+
+            return updated;
         }
 
         // 9. עדכון סיסמה (ExecuteNonQueryAsync)
@@ -182,7 +222,19 @@ namespace DAL
             command.Parameters.AddWithValue("@Password", BCrypt.Net.BCrypt.HashPassword(newPassword));
             command.Parameters.AddWithValue("@UserId", userId);
 
-            return await command.ExecuteNonQueryAsync() > 0;
+            // שמירת תוצאת העדכון כדי לבדוק אם השורה אכן עודכנה
+            bool updated = await command.ExecuteNonQueryAsync() > 0;
+            if (updated)
+            {
+                // מדפיסים רק את מזהה המשתמש - לעולם לא מדפיסים סיסמאות בלוג!
+                Console.WriteLine($"[Users] Password updated for user {userId}");
+            }
+            else
+            {
+                Console.WriteLine($"[Users] Password update failed: user {userId} not found");
+            }
+
+            return updated;
         }
 
         // 10. עדכון אימייל (ExecuteNonQueryAsync)
@@ -196,7 +248,18 @@ namespace DAL
             command.Parameters.AddWithValue("@Email", newEmail);
             command.Parameters.AddWithValue("@UserId", userId);
 
-            return await command.ExecuteNonQueryAsync() > 0;
+            // שמירת תוצאת העדכון כדי לבדוק אם השורה אכן עודכנה
+            bool updated = await command.ExecuteNonQueryAsync() > 0;
+            if (updated)
+            {
+                Console.WriteLine($"[Users] Email updated for user {userId} to {newEmail}");
+            }
+            else
+            {
+                Console.WriteLine($"[Users] Email update failed: user {userId} not found");
+            }
+
+            return updated;
         }
 
         // עדכון סטטוס פעיל/חסום - מחיקה רכה (ExecuteNonQueryAsync)
@@ -210,7 +273,18 @@ namespace DAL
             command.Parameters.AddWithValue("@IsActive", isActive);
             command.Parameters.AddWithValue("@UserId", userId);
 
-            return await command.ExecuteNonQueryAsync() > 0;
+            // שמירת תוצאת העדכון כדי לבדוק אם השורה אכן עודכנה
+            bool updated = await command.ExecuteNonQueryAsync() > 0;
+            if (updated)
+            {
+                Console.WriteLine($"[Users] Active status of user {userId} set to {isActive}");
+            }
+            else
+            {
+                Console.WriteLine($"[Users] Active status update failed: user {userId} not found");
+            }
+
+            return updated;
         }
 
         // המרת שורה לאובייקט User
