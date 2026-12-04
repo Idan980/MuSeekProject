@@ -1,6 +1,5 @@
 ﻿@page "/register"
 @rendermode @(new InteractiveServerRenderMode(prerender: false))
-@using System.Net.Mail
 @using Model
 @inject HttpClient Http
 @inject NavigationManager Navigation
@@ -253,22 +252,32 @@
         confirmPasswordError = "";
         errorMessage = null;
 
-        // 1. בדיקת מילוי שדות
-        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(email) ||
-            string.IsNullOrWhiteSpace(password) || string.IsNullOrWhiteSpace(confirmPassword))
+        // בדיקות קלט, לפני שפונים לשרת
+        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(email)
+            || string.IsNullOrWhiteSpace(password) || string.IsNullOrWhiteSpace(confirmPassword))
         {
             errorMessage = "יש למלא את כל השדות.";
             return;
         }
 
-        // 2. אימות פורמט אימייל
-        if (!MailAddress.TryCreate(email.Trim(), out _))
+        // נוסף בגרסה 11: בדיקת תקינות בעזרת המחלקה המשותפת שב-Model
+        // בודקים שדה אחרי שדה ומציגים את השגיאה הראשונה שנמצאה
+        string error = UserValidator.ValidateUsername(username);
+        if (error == "")
         {
-            errorMessage = "כתובת האימייל לא תקינה.";
+            error = UserValidator.ValidateEmail(email);
+        }
+        if (error == "")
+        {
+            error = UserValidator.ValidatePassword(password);
+        }
+        if (error != "")
+        {
+            errorMessage = error;
             return;
         }
 
-        // 3. בדיקת התאמת סיסמאות
+        // אימות הסיסמה שייך רק לטופס, ולכן נשאר בדף
         if (password != confirmPassword)
         {
             errorMessage = "הסיסמה ואימות הסיסמה לא זהים.";

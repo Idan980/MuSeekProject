@@ -96,4 +96,15 @@ Content-Type: application/json
 ###
 
 # מחיקת משתמש (מחיקה רכה - הפיכת IsActive ל-false)
-DELETE {{MuSeek_HostAddress}}/api/users/11
+DELETE {{MuSeek_HostAddress}}/api/users/8
+
+
+###
+POST {{MuSeek_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "username": "a",
+  "email": "not-an-email",
+  "password": "123"
+}
