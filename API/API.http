@@ -108,3 +108,12 @@ Content-Type: application/json
   "email": "not-an-email",
   "password": "123"
 }
+
+###
+PUT {{MuSeekAPI_HostAddress}}/api/users/7/active?isActive=false
+
+###
+
+PUT {{MuSeekAPI_HostAddress}}/api/users/37/active?isActive=true
+
+###

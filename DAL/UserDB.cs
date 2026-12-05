@@ -17,7 +17,7 @@ namespace DAL
 
         // שליפה משותפת לכל הפעולות שמחזירות משתמש (כוללת הצטרפות לטבלת Roles ושדה IsActive)
         private const string SelectUserSql = @"
-            SELECT u.UserId, u.Username, u.Email, u.PasswordHash, u.RoleId, r.RoleName, u.IsActive, u.CreatedAt
+            SELECT u.UserId, u.Username, u.Email, u.PasswordHash, u.RoleId, r.RoleName, u.IsActive, u.CreatedAt, u.IsActive
             FROM Users u
             INNER JOIN Roles r ON u.RoleId = r.RoleId";
 
@@ -85,7 +85,7 @@ namespace DAL
         // 4. בדיקת התחברות (ExecuteReaderAsync)
         public async Task<User?> CheckLoginAsync(string username, string password)
         {
-            string sql = SelectUserSql + " WHERE u.Username = @Username AND u.IsActive = TRUE;";
+            string sql = SelectUserSql + " WHERE u.Username = @Username";
 
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
@@ -101,6 +101,12 @@ namespace DAL
             }
 
             User user = ReadUser(reader);
+            //משתמש שהמנהל הפך ללא פעיל לא יכול להיכנס, גם אם הסיסמה נכונה 
+            if (!user.IsActive)
+            {
+                Console.WriteLine($"[Login] Failed, user is not active: {username}");
+                return null;
+            }
             if (BCrypt.Net.BCrypt.Verify(password, user.Password))
             {
                 // תרחיש 2: אימות הצליח

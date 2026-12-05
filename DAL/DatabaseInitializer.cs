@@ -164,7 +164,7 @@ namespace DAL
             {
                 string insertSql = @"
                     INSERT INTO Roles (RoleId, RoleName) VALUES 
-                    (4, 'SuperAdmin'),
+                    (4, 'Admin'),
                     (3, 'Host'),
                     (2, 'User'),
                     (1, 'Guest');

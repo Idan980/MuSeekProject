@@ -115,7 +115,20 @@ using Model;
                 return await userDB.UpdateUserRoleAsync(id, roleName) ? NoContent() : NotFound();
             }
 
-            [HttpPut("{id:int}/password")]
+            //הפיכת משתמש לפעיל או ללא פעיל.הערך החדש מגיע בכתובת 
+            [HttpPut("{id:int}/active")]
+            public async Task<IActionResult> SetActive(int id, [FromQuery] bool isActive)
+            {
+            bool updated = await userDB.SetUserActiveStatusAsync(id, isActive);
+            if (!updated)
+            {
+                return NotFound();
+            }
+            return NoContent();
+            }
+
+
+        [HttpPut("{id:int}/password")]
             public async Task<IActionResult> UpdatePassword(int id, [FromBody] string newPassword)
             {
                 return await userDB.UpdatePasswordAsync(id, newPassword) ? NoContent() : NotFound();
